@@ -15,6 +15,10 @@ if (sb.counts.depacos !== 58) { fail++; console.error('FAIL depacos count ' + sb
 if (sb.counts.ban !== 6) { fail++; console.error('FAIL ban count ' + sb.counts.ban); }
 chk('SK-II フェイシャルトリートメントエッセンス', true, false);
 chk('資生堂 アルティミューン', true, false);
+// v0.8.7: HAKU の部分一致で別ブランド HakuBino がデパコス扱いになっていた
+chk('HakuBino 美容液', false, false);
+chk('HAKU メラノフォーカス', true, false);
+chk('資生堂 HAKU 薬用美白美容液', true, false);
 // 2026-09-14 現場FB#7：エルメス/グッチ/シャネル/プラダ/ディオール/クレドポー/エレガンス はメルカリ禁止判定から除外
 chk('CHANEL シャネル ルージュ', true, false);
 chk('Dior ディオール リップ', true, false);

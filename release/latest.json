@@ -1,10 +1,10 @@
 {
-  "version": "0.8.5",
-  "title": "Release v0.8.5",
+  "version": "0.8.6",
+  "title": "Release v0.8.6",
   "force_min_version": "0.0.0",
-  "message": "サプリも買取¥50以上で同名商品の数量合算が5個以上なら「卸」を表示する。 / 対象の化粧品は販売単価¥4,000未満かつ中古B/C/Dの場合に「WGA」を表示し、価格確認の対象から外す。卸・リコア・デパコスの表示を優先する。 / 未振り分けの香水は販売単価¥3,000以上でITコードの対象とし、香水系カテゴリ経路ではデパコスを表示しない。",
+  "message": "頭が「◇」、または商品名が「ビューティーアイテム」で終わる行は「同一商品5個以上」に数えない（中身が別々のまとめ1行のため）。1行で数量5以上でも数えない。本物の同一商品5個以上は今までどおり📦卸（`content/main.js` productKeyFromName）。 / 香水の ITコードは 買取¥50以上 かつ 販売¥3,000以上 の未振り分けだけ（買取¥50以上を条件に追加）。デパ",
   "min_version": "0.0.0",
-  "released_at": "2026-11-20T04:18:22.830Z",
-  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.5",
-  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.5.zip"
+  "released_at": "2026-12-21T03:56:59.150Z",
+  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.6",
+  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.6.zip"
 }

@@ -18,14 +18,26 @@
   //   数量を合算して数える（PDコード単位の行数では5個に届かないケースがあったため）。
   //  キー＝正規化した商品名（先頭ノイズ記号・□■・空白を除去して大文字化）。値＝数量(買取点数)の合計。
   const _NAME_LEAD_RE = /^[\s　●○◎◆◇★☆♪♬※‼!・･「」『』【】〔〕（）()\[\]<>＜＞|｜~～\-—–□■]+/;
+  // 2026-12-21 クロさん決定①：頭が「◇」、または名前が「ビューティーアイテム」で終わる行は、
+  //   中身が別々のまとめ1行なので「同一商品5個以上」に数えない（キー null＝合算しない・1行で5個以上でも数えない）。
+  //   本物の同一商品5個以上（◇でもビューティーアイテムでもない名前）は今までどおり卸。査定ハブ lib/shiwake-rules.js productKey と同じ判定。
+  const _MATOME_TAIL_RE = /ビューティーアイテム[\s　)）\]］】」』〕>＞]*$/;
+  function isMatomeName(rawName) {
+    const t = String(rawName == null ? '' : rawName).replace(/^[\s　]+|[\s　]+$/g, '');
+    return t.charAt(0) === '◇' || _MATOME_TAIL_RE.test(t);
+  }
+  function productKeyFromName(rawName) {
+    if (isMatomeName(rawName)) return null;
+    const name = String(rawName == null ? '' : rawName).replace(_NAME_LEAD_RE, '').replace(/[\s　]+/g, '').toUpperCase();
+    return name.length >= 2 ? name : null;
+  }
   let _prodQty = {};
   function productKeyOf(row, strong) {
     try {
       let name = '';
       if (strong && strong.textContent) name = strong.textContent;
       else { try { name = window.OKURURU.utils.detector.extractRowProductName(row) || ''; } catch (e) { name = ''; } }
-      name = String(name).replace(_NAME_LEAD_RE, '').replace(/[\s　]+/g, '').toUpperCase();
-      return name.length >= 2 ? name : null;
+      return productKeyFromName(name);
     } catch (e) { return null; }
   }
   function rowQty(row) {
@@ -106,4 +118,5 @@
   window.OKURURU.shiwake = window.OKURURU.shiwake || {};
   window.OKURURU.shiwake.evaluateAll = evaluateAll;
   window.OKURURU.shiwake.sameProductQty = sameProductQty;
+  window.OKURURU.shiwake.__test = { productKeyFromName, isMatomeName };
 })();

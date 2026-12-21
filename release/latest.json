@@ -1,10 +1,10 @@
 {
-  "version": "0.8.6",
-  "title": "Release v0.8.6",
+  "version": "0.8.7",
+  "title": "Release v0.8.7",
   "force_min_version": "0.0.0",
-  "message": "頭が「◇」、または商品名が「ビューティーアイテム」で終わる行は「同一商品5個以上」に数えない（中身が別々のまとめ1行のため）。1行で数量5以上でも数えない。本物の同一商品5個以上は今までどおり📦卸（`content/main.js` productKeyFromName）。 / 香水の ITコードは 買取¥50以上 かつ 販売¥3,000以上 の未振り分けだけ（買取¥50以上を条件に追加）。デパ",
+  "message": "デパコスの HAKU（資生堂）が商品名に「HAKU」を含むだけで当たり、別ブランド「HakuBino」までデパコス扱いになっていた。除外語に HAKUBINO を追加（`data/shiwake_brands.js`）。HAKU メラノフォーカス・資生堂 HAKU は今までどおりデパコス。 / 査定ハブの仕分け（lib/shiwake-brands.js）・査定拡張にも同じ直しが必要（別PR）。",
   "min_version": "0.0.0",
-  "released_at": "2026-12-21T03:56:59.150Z",
-  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.6",
-  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.6.zip"
+  "released_at": "2026-12-21T05:10:46.840Z",
+  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.7",
+  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.7.zip"
 }

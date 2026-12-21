@@ -14,7 +14,7 @@ const { decideKind } = s8_wgaMark.__test;
 
 const cosmetic = { buy: 80, sell: 2000, path: '化粧品 / スキンケア', gradeId: 3, sameQty: 1, sortedOrDepa: false };
 const supplement = { ...cosmetic, buy: 120, path: 'サプリメント・健康食品' };
-const perfume = { sell: 3000, cat: '香水', unsorted: true };
+const perfume = { sell: 3000, buy: 50, cat: '香水', unsorted: true }; // 0.8.6：買取¥50以上も条件に入ったため buy を追加
 
 const cases = [
   ['サプリ・買取120・同名6は卸', decideKind, { ...supplement, sameQty: 6 }, 'oroshi'],

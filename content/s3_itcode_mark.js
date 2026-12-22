@@ -41,6 +41,9 @@
   const DAILY_GOODS_RE = /日用雑貨|生活雑貨|日用品/;   // ※実カテゴリ名を要確認（一覧に「日用雑貨」が無い）
   const BEAUTY_APPLIANCE_RE = /美容家電|美顔器|脱毛機器|シェーバー|ヘアアイロン|ドライヤー|シャワーヘッド|デンタルケア|電動歯ブラシ/;
   const RECORE_DAILY_SELL_MIN = 1000;
+  // #131 案A（2026-12-22）：■でも家電・カメラ・光学機器（美容家電を含む）は買取¥2以上でITコード。査定ハブと同じ正規表現。
+  const HOME_APPLIANCE_RE = new RegExp(BEAUTY_APPLIANCE_RE.source + '|家電|カメラ|光学機器');
+  const RECORE_APPLIANCE_BUY_MIN = 2;
 
   // カテゴリ経路（親カテゴリも拾えるよう leaf でなく経路全体）
   function categoryPath(rowText) {
@@ -120,9 +123,10 @@
     if (SUPPLEMENT_RE.test(path) || IKUMOU_RE.test(path)) return null;
     // req#2 買取¥1（1円まとめ）は表示しない
     if (buyV === 1) return null;
-    // req#1① リコア商品は原則表示しない。例外：日用雑貨/美容家電 かつ 販売¥1,000以上のみ可
+    // req#1① リコア商品は原則表示しない。例外：日用雑貨/美容家電×販売¥1,000以上、または 家電・カメラ×買取¥2以上
     if (kind === 'recore') {
       if ((DAILY_GOODS_RE.test(path) || BEAUTY_APPLIANCE_RE.test(path)) && sellV != null && sellV >= RECORE_DAILY_SELL_MIN) return 'recore_daily';
+      if (HOME_APPLIANCE_RE.test(path) && buyV != null && buyV >= RECORE_APPLIANCE_BUY_MIN) return 'recore_daily';
       return null;
     }
     // req#4 卸タグ（同一カタログ5個以上）対象は ITコードを付けない
@@ -177,7 +181,7 @@
       brand: 'ブランド品',
       perfume50: '香水カテゴリ 買取¥50以上・販売¥3,000以上（未振り分け・デパコス除く）',
       misc50: '非コスメ系カテゴリ 買取¥50以上（未振り分け）',
-      recore_daily: 'リコア×日用雑貨/美容家電×販売¥1,000以上（例外的にITコード可）'
+      recore_daily: 'リコア×日用雑貨/美容家電×販売¥1,000以上、または家電・カメラ×買取¥2以上（例外的にITコード可）'
     };
     b.title = 'ITコード対象：' + (labels[reason] || '');
     bar.appendChild(b);
@@ -193,7 +197,7 @@
 
   window.OKURURU.features.s3_itCodeMark = {
     init, markRow, removeAll, countMarked, FEATURE_KEY, BADGE_CLASS,
-    __test: { perfumeItcode },
+    __test: { perfumeItcode, evaluate },
     isEnabled: () => enabled, setEnabled: (v) => { enabled = v; if (!v) removeAll(); }
   };
 })();

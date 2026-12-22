@@ -11,7 +11,7 @@ function chk(name, expDepa, expBan) {
   if (!ok) { fail++; console.error('FAIL depa=' + d + ' ban=' + b + ' | ' + name); }
   else console.log('PASS | ' + name);
 }
-if (sb.counts.depacos !== 58) { fail++; console.error('FAIL depacos count ' + sb.counts.depacos); }
+if (sb.counts.depacos !== 60) { fail++; console.error('FAIL depacos count ' + sb.counts.depacos); }
 if (sb.counts.ban !== 6) { fail++; console.error('FAIL ban count ' + sb.counts.ban); }
 chk('SK-II フェイシャルトリートメントエッセンス', true, false);
 chk('資生堂 アルティミューン', true, false);
@@ -34,9 +34,19 @@ chk('エルメス ケリー 財布', true, false);
 chk('GUCCI グッチ トートバッグ', false, false);
 chk('PRADA プラダ ナイロンバッグ', false, false);
 chk('クレ・ド・ポー ボーテ ル・フォンダンクレーム', true, false);
-chk('LOUIS VUITTON ルイヴィトン 財布', false, true);
+// v0.8.10: 商品名だけの判定はカテゴリを見ないので、財布・バッグも depa=true になる。印の出し分けは s2 のカテゴリ判定
+chk('LOUIS VUITTON ルイヴィトン 財布', true, true);
 chk('NIKE ナイキ エアフォース1', false, true);
-chk('COACH コーチ ショルダーバッグ', false, true);
+chk('COACH コーチ ショルダーバッグ', true, true);
+const idOf = (name) => sb.detectDepacos(name)?.id ?? null;
+for (const [name, id] of [
+  ['LOUIS VUITTON オードパルファム', 'lv'], ['ルイヴィトン アトラップレーヴ', 'lv'],
+  ['COACH 香水 オードパルファム 50ml', 'coach'], ['コーチ オードトワレ', 'coach'], ['coach floral', 'coach'],
+  ['COACHELLA フレグランス', null], ['コーチング 教材', null]
+]) {
+  if (idOf(name) !== id) { fail++; console.error('FAIL id=' + idOf(name) + ' | ' + name); }
+  else console.log('PASS | ' + name);
+}
 chk('Anker モバイルバッテリー', false, false);
 chk('エレガンス ラ プードル', false, false);
 chk('BVLGARI ブルガリ プールオム', true, false);

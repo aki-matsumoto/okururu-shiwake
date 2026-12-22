@@ -61,7 +61,7 @@
     { id: 'amorepacific', label: 'AMOREPACIFIC（アモーレパシフィック）', patterns: ['AMOREPACIFIC', 'アモーレパシフィック', 'アモーレ パシフィック'] },
     { id: 'laneige',      label: 'LANEIGE（ラネージュ）',         patterns: ['LANEIGE', 'ラネージュ'] },
     { id: 'valentino',    label: 'VALENTINO BEAUTY（ヴァレンティノ ビューティ）', patterns: ['VALENTINO BEAUTY', 'VALENTINO', 'ヴァレンティノ'] },
-    { id: 'benefit',      label: 'BENEFIT（ベネフィット）',       patterns: ['BENEFIT COSMETICS', 'BENEFIT', 'ベネフィット'] },
+    { id: 'benefit',      label: 'BENEFIT（ベネフィット）',       patterns: ['BENEFIT COSMETICS', /(?<![A-Z0-9\-])BENEFIT(?![A-Z0-9])/, /(?<![ァ-ヶー])ベネフィット/] }, // v0.8.9: 「マルチベネフィット」等を拾わないよう境界付き（査定拡張 #275 と同じ）
     { id: 'clinique',     label: 'CLINIQUE（クリニーク）',        patterns: ['CLINIQUE', 'クリニーク'] },
     { id: 'charlottet',   label: 'CHARLOTTE TILBURY（シャーロット ティルブリー）', patterns: ['CHARLOTTE TILBURY', 'シャーロット ティルブリー', 'シャーロットティルブリー'] },
     { id: 'lauramercier', label: 'LAURA MERCIER（ローラ メルシエ）', patterns: ['LAURA MERCIER', 'ローラ メルシエ', 'ローラメルシエ'] },
@@ -121,7 +121,7 @@
     const upper = productName.toUpperCase();
     for (const b of list) {
       let hit = false;
-      for (const p of b.patterns) { if (upper.indexOf(p.toUpperCase()) !== -1) { hit = true; break; } }
+      for (const p of b.patterns) { if (p instanceof RegExp ? p.test(upper) : upper.indexOf(p.toUpperCase()) !== -1) { hit = true; break; } }
       if (!hit) continue;
       if (b.anti && b.anti.some((a) => upper.indexOf(a.toUpperCase()) !== -1)) continue; // 除外語が含まれればこのブランドは不一致
       return b;

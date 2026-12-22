@@ -17,6 +17,12 @@ chk('SK-II フェイシャルトリートメントエッセンス', true, false)
 chk('資生堂 アルティミューン', true, false);
 // v0.8.7: HAKU の部分一致で別ブランド HakuBino がデパコス扱いになっていた
 chk('HakuBino 美容液', false, false);
+// v0.8.9: BENEFIT の部分一致で「マルチベネフィット」がデパコス扱いになっていた（No.222）
+chk('マルチベネフィット 美容液', false, false);
+chk('MULTI-BENEFIT CREAM', false, false);
+chk('BENEFITS OIL', false, false);
+chk('ベネフィット フーフィット', true, false);
+chk('BENEFIT ブロウ', true, false);
 chk('HAKU メラノフォーカス', true, false);
 chk('資生堂 HAKU 薬用美白美容液', true, false);
 // 2026-09-14 現場FB#7：エルメス/グッチ/シャネル/プラダ/ディオール/クレドポー/エレガンス はメルカリ禁止判定から除外

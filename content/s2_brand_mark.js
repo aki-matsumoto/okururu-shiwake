@@ -67,20 +67,6 @@
     } catch (e) { return false; }
   }
 
-  function buyValue(row) {
-    try { return window.OKURURU.utils.selectors.parsePriceValue((window.OKURURU.utils.detector.extractRowPrices(row) || {}).buy); }
-    catch (e) { return null; }
-  }
-  // s1（卸/リコア）バッジの有無・種別を読む（main.js の順序で s1 → s2 なので既に付いている）
-  function s1Kind(strong) {
-    try {
-      const bar = window.OKURURU.shiwake.rows.getExistingMarkBar(strong);
-      if (!bar) return null;
-      const b = bar.querySelector('.shiwake-s1-badge');
-      return b ? (b.dataset.kind || null) : null;
-    } catch (e) { return null; }
-  }
-
   function ensureBadge(bar, cls, style, text, title) {
     if (bar.querySelector('.' + cls)) return;
     const b = document.createElement('span');
@@ -95,13 +81,9 @@
     if (!data) return;
     const name = (strong.textContent || '').trim();
     const R = window.OKURURU.shiwake.rows;
-    const kind = s1Kind(strong);          // 'oroshi' | 'recore' | null
-    const isSorted = (kind === 'oroshi' || kind === 'recore');
-    const buyV = buyValue(row);
-    // req#3（2026-09-14）：買取¥1 かつ 非リコア/非卸 は WGA 固定 → デパコス（ハイ含む）を出さない
-    const forceWga = (buyV === 1 && !isSorted);
+    // 2026-12-22 クロさん決定（掲示板 #111）：デパコスは買取¥1でもデパコス印を出す（まとめへ）。デパコス以外の¥1は s8 が WGA にする。
     const depa = data.detectDepacos(name);
-    const wantDepa = !!(depa && isCosmeticRow(row)) && !forceWga && !isPerfumePath(categoryPath(row.textContent || ''));
+    const wantDepa = !!(depa && isCosmeticRow(row)) && !isPerfumePath(categoryPath(row.textContent || ''));
     const ban = data.detectMercariBan(name);
     // req#6（2026-09-14）：デパコス/ハイデパコス表示時は重複するメルカリ禁止タグを出さない
     const wantBan = !!ban && !wantDepa;

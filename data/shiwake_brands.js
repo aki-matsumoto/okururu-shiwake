@@ -66,6 +66,8 @@
     { id: 'charlottet',   label: 'CHARLOTTE TILBURY（シャーロット ティルブリー）', patterns: ['CHARLOTTE TILBURY', 'シャーロット ティルブリー', 'シャーロットティルブリー'] },
     { id: 'lauramercier', label: 'LAURA MERCIER（ローラ メルシエ）', patterns: ['LAURA MERCIER', 'ローラ メルシエ', 'ローラメルシエ'] },
     { id: 'ipsa',         label: 'IPSA（イプサ）',                patterns: ['IPSA', 'イプサ'] },
+    { id: 'lv',           label: 'LOUIS VUITTON（ルイ・ヴィトン）', patterns: ['LOUIS VUITTON', 'ルイヴィトン', 'ルイ・ヴィトン', 'ルイ ヴィトン', 'ルイビトン', 'ヴィトン'] }, // v0.8.10: 査定ハブ No.97 と同じ。バッグ等は s2 のカテゴリ判定で印が出ない
+    { id: 'coach',        label: 'COACH（コーチ）',               patterns: [/(?<![\p{Script=Latin}\p{Nd}])COACH(?![\p{Script=Latin}\p{Nd}])/u, /(?<![\p{Script=Katakana}ー])コーチ(?![\p{Script=Katakana}ー])/u] }, // v0.8.10: 査定拡張 #276（No.226）と同じ
     // --- Tier 3 ---
     { id: 'jillstuart',   label: 'JILL STUART（ジル スチュアート）', patterns: ['JILL STUART', 'ジル スチュアート', 'ジルスチュアート'] },
     { id: 'pauljoe',      label: 'PAUL & JOE BEAUTÉ（ポール&ジョー）', patterns: ['PAUL & JOE', 'PAUL&JOE', 'ポール&ジョー', 'ポール＆ジョー', 'ポールアンドジョー'] },

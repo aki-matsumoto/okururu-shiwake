@@ -1,10 +1,10 @@
 {
-  "version": "0.8.7",
-  "title": "Release v0.8.7",
+  "version": "0.8.9",
+  "title": "Release v0.8.9",
   "force_min_version": "0.0.0",
-  "message": "デパコスの HAKU（資生堂）が商品名に「HAKU」を含むだけで当たり、別ブランド「HakuBino」までデパコス扱いになっていた。除外語に HAKUBINO を追加（`data/shiwake_brands.js`）。HAKU メラノフォーカス・資生堂 HAKU は今までどおりデパコス。 / 査定ハブの仕分け（lib/shiwake-brands.js）・査定拡張にも同じ直しが必要（別PR）。",
+  "message": "デパコスの BENEFIT（ベネフィット）が部分一致で当たり、商品名「マルチベネフィット」までデパコス扱いになっていた。前に英数字・ハイフン・カタカナが続く場合と、後ろに英数字が続く場合（BENEFITS）は当てない（`data/shiwake_brands.js`、査定拡張 #275 と同じ）。",
   "min_version": "0.0.0",
-  "released_at": "2026-12-21T05:10:46.840Z",
-  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.7",
-  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.7.zip"
+  "released_at": "2026-12-22T11:22:42.981Z",
+  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.9",
+  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.9.zip"
 }

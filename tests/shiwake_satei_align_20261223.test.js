@@ -9,7 +9,11 @@ const cases = [
   ['コフレドール 口紅', null], ['資生堂 美容液 AA', null], ['カネボウ 化粧水 BB', null], ['ハクスリー HUXLEY クリーム', null],
   ['KATE リップ', null], ['SKATE クリーム', null], ['ヴィセ 口紅', null], ['キュレル クリーム', null], ['IHADA 化粧水', null],
   ['レプリカ 香水', null], ['マック リップ', 'mac'], ['トワニー 化粧水', null], ['資生堂 リバイタル', 'shiseido'],
-  ['SK2 化粧水', 'skii'], ['D-PROGRAM 化粧水', null], ['バーバリー 香水', 'burberry']
+  ['SK2 化粧水', 'skii'], ['D-PROGRAM 化粧水', null], ['バーバリー 香水', 'burberry'],
+  // 2026-12-23：除外語の当て方と語
+  ['資生堂 REVITAL クリーム', 'shiseido'], ['ESTEE LAUDER REVITALIZING', 'esteelauder'], ['CLINIQUE LEVITATE', 'clinique'],
+  ['CHANEL SKATE', 'chanel'], ['KANEBO コフレドール', null], ['RMK 白鳳堂', null], ['SUQQU HAKUHODO', null], ['DIOR ハクスリー', null],
+  ['PAUL＆JOE リップ', 'pauljoe'], ['ポール & ジョー リップ', 'pauljoe'], ['ポール ＆ ジョー リップ', 'pauljoe'], ['ポール ジョー リップ', 'pauljoe']
 ];
 const diff = [];
 for (const [name, want] of cases) {

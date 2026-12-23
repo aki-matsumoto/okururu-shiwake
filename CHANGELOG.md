@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.14] 2026-12-23（デパコスでも同じ商品5点以上は卸・除外語の当て方）
+### Fixed
+- 除外語が語の途中に当たらないようにする（REVITAL・REVITALIZING・LEVITATE・SKATE）。コフレドール・白鳳堂・HAKUHODO・ハクスリーは査定と同じく対象外。ポール&ジョーの全角・空白入りも当てる（`data/shiwake_brands.js`）。
+- デパコス印の行でも、同じ商品が5点以上（買取¥50以上）なら 📦 卸 を出す（クロさん 12/21 掲示板 #110。査定ハブと同じ）。卸の行には ITコードの印を付けない（`content/s8_wga_mark.js`）。
+
 ## [配布の仕組み] 2026-12-23（版は上げない）
 ### Added
 - 共有フォルダへの自動配布（`scripts/auto-deploy-field.ps1`・`scripts/register-auto-deploy-task.ps1`。30分ごと）。拡張の中身は変わりません。手順は `INSTALL.md` の E。

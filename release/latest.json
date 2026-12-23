@@ -1,10 +1,10 @@
 {
-  "version": "0.8.11",
-  "title": "Release v0.8.11",
+  "version": "0.8.13",
+  "title": "Release v0.8.13",
   "force_min_version": "0.0.0",
-  "message": "デパコスの化粧品は買取¥1でも 🏬 デパコス（💎 ハイデパコス）印を出し、WGA 印を出さない。9/14 の「買取¥1×非リコア/非卸は WGA 固定」は、デパコスには当てない。デパコス以外の買取¥1は今までどおり WGA。香水カテゴリは今までどおりデパコス印を出さない（買取¥1は WGA）。デパコス印が出る行では、ほかの価格と同じくメルカリ禁止の印は出さない（`content/s2_bran",
+  "message": "エレガンス・バーバリー・INOUI をデパコスに足す。SK2 の表記も当てる。 / 「資生堂」「カネボウ」の一般品はデパコスにしない。「レプリカ」だけの名前はマルジェラとみなさない（`data/shiwake_brands.js`）。",
   "min_version": "0.0.0",
-  "released_at": "2026-12-22T14:41:27.070Z",
-  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.11",
-  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.11.zip"
+  "released_at": "2026-12-23T04:09:53.394Z",
+  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.13",
+  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.13.zip"
 }

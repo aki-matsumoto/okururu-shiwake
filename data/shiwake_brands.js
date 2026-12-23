@@ -21,7 +21,7 @@
     // --- Tier 1 ---
     { id: 'chanel', tier: 1,       label: 'CHANEL（シャネル）',           patterns: ['CHANEL', 'シャネル'] },
     { id: 'dior', tier: 1,         label: 'Dior（ディオール）',            patterns: ['CHRISTIAN DIOR', ' DIOR', 'DIOR ', 'ディオール'] },
-    { id: 'skii', tier: 1,         label: 'SK-II',                         patterns: ['SK-II', 'SKII', 'SK 2', 'エスケーツー'] },
+    { id: 'skii', tier: 1,         label: 'SK-II',                         patterns: ['SK-II', 'SKII', 'SK 2', 'SK2', 'エスケーツー'] },
     { id: 'cpb', tier: 1,          label: 'Clé de Peau Beauté（クレ・ド・ポー）', patterns: ['CLÉ DE PEAU', 'CLE DE PEAU', 'クレ・ド・ポー', 'クレドポー'] },
     { id: 'tomford', tier: 1,      label: 'TOM FORD BEAUTY（トムフォード）', patterns: ['TOM FORD', 'トム フォード', 'トムフォード'] },
     { id: 'hermesbeauty', tier: 1, label: 'HERMÈS BEAUTY（エルメス）',     patterns: ['HERMÈS', 'HERMES', 'エルメス'] },
@@ -42,7 +42,7 @@
     { id: 'albion',       label: 'ALBION（アルビオン）',          patterns: ['ALBION', 'アルビオン'] },
     { id: 'pola',         label: 'POLA（ポーラ）',                patterns: [' POLA', 'POLA ', 'ポーラ'] },
     { id: 'suqqu',        label: 'SUQQU（スック）',               patterns: ['SUQQU', 'スック'] },
-    { id: 'kanebo',       label: 'KANEBO（カネボウ）',            patterns: ['KANEBO', 'カネボウ'] },
+    { id: 'kanebo',       label: 'KANEBO（カネボウ）',            patterns: ['KANEBO'] },
     { id: 'addiction',    label: 'ADDICTION（アディクション）',   patterns: ['ADDICTION', 'アディクション'] },
     { id: 'lunasol',      label: 'LUNASOL（ルナソル）',           patterns: ['LUNASOL', 'ルナソル'] },
     { id: 'rmk',          label: 'RMK（アールエムケー）',         patterns: [' RMK', 'RMK ', 'アールエムケー'] },
@@ -81,8 +81,15 @@
     { id: 'haku',         label: 'HAKU（ハク）',                  patterns: ['HAKU'], anti: ['HAKUHODO', '白鳳堂', 'BIHAKU', 'HAKUBINO'] }, // v0.8.7: HakuBino(別ブランド)を除外。v0.6.5: H欄〇で追加。'ハク'(katakana)はハクスリー等と誤一致するため不採用、HAKUHODO/白鳳堂/BIHAKU(美白ローマ字)はantiで除外
     // --- 別カテゴリだが まとめ出品〇 ---
     { id: 'lelabo',       label: 'LE LABO（ル ラボ）',            patterns: ['LE LABO', 'ル ラボ', 'ルラボ'] },
-    { id: 'margiela',     label: 'Maison Margiela REPLICA（マルジェラ レプリカ）', patterns: ['MAISON MARGIELA', 'MARGIELA', 'REPLICA', 'マルジェラ', 'レプリカ'] },
-    { id: 'diptyque',     label: 'DIPTYQUE（ディプティック）',    patterns: ['DIPTYQUE', 'ディプティック'] }
+    { id: 'margiela',     label: 'Maison Margiela REPLICA（マルジェラ レプリカ）', patterns: ['MAISON MARGIELA', 'MARGIELA', 'マルジェラ'] },
+    { id: 'diptyque',     label: 'DIPTYQUE（ディプティック）',    patterns: ['DIPTYQUE', 'ディプティック'] },
+    // 2026-12-23 クロさん決定：査定拡張（depacos_tier_brands.js）と同じ境界・除外語でそろえる。
+    { id: 'elegance',     label: 'Elégance（エレガンス）',         patterns: [
+      /(?<![\p{Script=Latin}\p{Nd}])EL[EÉ]GANCE(?![\p{Script=Latin}\p{Nd}])/u,
+      /(?<![\p{Script=Katakana}ー])エレガンス(?![\p{Script=Katakana}ー\p{Script=Hiragana}])/u
+    ], anti: ['香水', 'オードトワレ', 'オードパルファ', 'オーデコロン', 'パルファム', 'EDT', 'EDP', 'フレグランス'] },
+    { id: 'burberry',     label: 'BURBERRY（バーバリー）',         patterns: ['BURBERRY', 'バーバリー'] },
+    { id: 'inoui',        label: 'INOUI（インウイ）',              patterns: [/(?<![A-Z0-9])INOUI(?![A-Z0-9])/, /(?<![ァ-ヶー])インウイ/] }
   ];
 
   // メルカリ出品禁止（カテゴリ問わず）
@@ -118,6 +125,30 @@
     return false;
   }
 
+  // 2026-12-23：資生堂・カネボウの名前は、査定拡張と同じホワイトリストの語があるときだけデパコス。
+  const SHISEIDO_WHITELIST = [
+    'クレ・ド・ポー', 'クレドポー', 'CLÉ DE PEAU', 'CLE DE PEAU', 'CPB', 'SK-II', 'SKII', 'SK2', 'エスケーツー',
+    'マキアージュ', 'MAQUILLAGE', 'エリクシール', 'ELIXIR', 'HAKU', 'ハク', 'イプサ', 'IPSA', 'NARS', 'ナーズ',
+    'ローラメルシエ', 'ローラ メルシエ', 'LAURA MERCIER', 'ベネフィーク', 'BENEFIQUE', 'ばら園', 'ザ・ギンザ', 'THE GINZA',
+    'アルティミューン', 'ULTIMUNE', 'バイタルパーフェクション', 'VITAL PERFECTION',
+    'バイオパフォーマンス', 'BIO-PERFORMANCE', 'BIOPERFORMANCE', 'フューチャーソリューション', 'FUTURE SOLUTION', 'リバイタル', 'REVITAL'
+  ];
+  const KANEBO_WHITELIST = [
+    'KANEBO', 'スック', 'SUQQU', 'ルナソル', 'LUNASOL', 'RMK', 'アールエムケー',
+    'センサイ', 'SENSAI', 'インプレス', 'IMPRESS', 'トワニー', 'TWANY', 'リサージ', 'LISSAGE', 'DEW', 'エスト'
+  ];
+  const KANEBO_MAKER_LABEL_RE = /(?:\bKANEBO|ＫＡＮＥＢＯ)\s*(?:[（(]\s*カネボウ(?:化粧品)?\s*[）)]|カネボウ化粧品|COSMETICS\b)/gi;
+  const kaneboName = (name) => String(name).replace(KANEBO_MAKER_LABEL_RE, ' ').toUpperCase();
+  function isMakerBlocked(name) {
+    if (!name) return false;
+    const u = String(name).toUpperCase();
+    if (/資生堂|SHISEIDO/i.test(name) &&
+        !SHISEIDO_WHITELIST.some((w) => u.indexOf(w.toUpperCase()) !== -1) &&
+        !/(?<![A-Z0-9])INOUI(?![A-Z0-9])|(?<![ァ-ヶー])インウイ/.test(u)) return true;
+    return /カネボウ|KANEBO|ＫＡＮＥＢＯ/i.test(name) &&
+      !KANEBO_WHITELIST.some((w) => kaneboName(name).indexOf(w.toUpperCase()) !== -1);
+  }
+
   function matchBrand(productName, list) {
     if (!productName || typeof productName !== 'string') return null;
     const upper = productName.toUpperCase();
@@ -134,7 +165,7 @@
   window.OKURURU.data.shiwakeBrands = {
     DEPACOS39,
     MERCARI_BAN13,
-    detectDepacos: (name) => isExcludedFromDepacos(name) ? null : matchBrand(name, DEPACOS39),
+    detectDepacos: (name) => (isExcludedFromDepacos(name) || isMakerBlocked(name)) ? null : matchBrand(kaneboName(name || ''), DEPACOS39),
     detectMercariBan: (name) => matchBrand(name, MERCARI_BAN13),
     counts: { depacos: DEPACOS39.length, ban: MERCARI_BAN13.length }
   };

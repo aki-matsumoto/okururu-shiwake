@@ -1,5 +1,9 @@
 # Changelog
 
+## [配布の仕組み] 2026-12-23（版は上げない）
+### Added
+- 共有フォルダへの自動配布（`scripts/auto-deploy-field.ps1`・`scripts/register-auto-deploy-task.ps1`。30分ごと）。拡張の中身は変わりません。手順は `INSTALL.md` の E。
+
 ## [0.8.13] 2026-12-23（デパコス判定を査定にそろえる）
 クロさん決定 2026-12-23 12:33。
 ### Changed

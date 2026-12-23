@@ -59,6 +59,20 @@ git checkout main; git pull
 - 除外（コピーも削除もしない）: `.git` `.github` `tests` `scripts` `node_modules` `dist` `release` `.vscode` `.idea` `_*` と一時ファイル類。共有フォルダ側の `.git` はそのまま残る。
 - 完了後、現場PC1台の `chrome://extensions` で版を確認。
 
+## E. 自動配布（2026-12-23）
+クロさんの PC のタスクスケジューラ（タスク名 `okururu-shiwake-auto-deploy-field`）が、ログオン中は30分ごとに `scripts/auto-deploy-field.ps1` を動かします。査定拡張の自動配布とは、タスク・ログ・ロックが別です。
+
+- `C:\dev\okururu-shiwake` が main 以外／作業ツリーに変更あり／fast-forward できない → 何も触らず止まる
+- main を取り込み、`manifest.json` の版が共有フォルダと違うときだけ、`deploy-field.ps1 -DryRun` で配布先を確かめてから配布する（版を上げないマージは配布されない）
+- ログ：`%LOCALAPPDATA%\okururu-shiwake-auto-deploy\log.txt`（`DEPLOYED: Field folder is now vX` で写し済み。`STOP` / `FAIL` が出ていたら「D. 配布」を手で実行）
+- 登録（最初に1回だけ。管理者でない PowerShell）:
+  ```powershell
+  cd C:\dev\okururu-shiwake; git pull origin main; powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\register-auto-deploy-task.ps1
+  ```
+- 解除: `Unregister-ScheduledTask -TaskName 'okururu-shiwake-auto-deploy-field' -Confirm:$false`
+
+PC が起動してログオンしていれば、マージから最長約30分で共有フォルダに写り、OneDrive の同期と現場 PC の30分アラームで読み直します。現場 PC で版を確かめるまでは反映済みとしません。
+
 ## 注意
 - 拡張のロード元は **OneDrive 共有フォルダ**。C:\dev を編集・マージしただけではブラウザに反映されない → 必ず「D. 配布」。
 - 既存「査定支援拡張」と同時稼働するとマークが重複（重複警告バナーが出る）。どちらか一方をOFFに。

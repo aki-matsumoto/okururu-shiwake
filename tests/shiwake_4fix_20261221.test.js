@@ -2,7 +2,7 @@
 // 2026-12-21 クロさん決定（12:28「おすすめで」・12:48「いれよ」）の4点を、査定ハブの発注書
 // docs/codex_orders/2026-12-21-shiwake-4fix.md の例と同じ入力で確かめる。
 //   ① ◇〜／〜ビューティーアイテム は同一商品5個以上に数えない（本物の同一5個以上は卸のまま）
-//   ② 香水の ITコードは 買取¥50以上・販売¥3,000以上 だけ（デパコスの香水は対象外のまま）
+//   ② 香水の ITコードは 買取¥50以上・販売¥3,000以上 だけ（2026-12-23 #135 でデパコスの香水も同じ条件に変更）
 //   ③ デパコスブランドの香水は香水（デパコスの印を出さない）。同一5個以上は卸が先
 //   ④ 英字始まりの読み（あ行〜わ行）→ 拡張には行の振り分けが無いので対象外（テストなし）
 const assert = require('node:assert/strict');
@@ -62,13 +62,12 @@ const cosme = { buy: 100, sell: 1000, path: '化粧品 / スキンケア', grade
 }
 
 // ── ② ──（LUAFEE は DEPACOS39 に無い非デパコスの香水）
-const pf = { cat: '香水', unsorted: true, depacosBrand: !!detectDepacos('LUAFEE オードパルファム') };
-ok('②LUAFEE はデパコスでない', pf.depacosBrand, false);
+const pf = { cat: '香水', unsorted: true };
+ok('②LUAFEE はデパコスでない', !!detectDepacos('LUAFEE オードパルファム'), false);
 ok('②香水 買取50・販売2,300 → ITコード無し', perfumeItcode({ ...pf, buy: 50, sell: 2300 }), null);
 ok('②香水 買取50・販売3,000 → perfume50', perfumeItcode({ ...pf, buy: 50, sell: 3000 }), 'perfume50');
 ok('②香水 買取49・販売3,000 → 無し', perfumeItcode({ ...pf, buy: 49, sell: 3000 }), null);
 ok('②香水 販売不明 → 無し', perfumeItcode({ ...pf, buy: 50, sell: null }), null);
-ok('②デパコスの香水 販売3,500 → 無し（今の動きのまま）', perfumeItcode({ ...pf, buy: 100, sell: 3500, depacosBrand: true }), null);
 
 // ── ③ ──
 const jill = 'JILL STUART オードトワレ';

@@ -70,7 +70,7 @@
     { id: 'coach',        label: 'COACH（コーチ）',               patterns: [/(?<![\p{Script=Latin}\p{Nd}])COACH(?![\p{Script=Latin}\p{Nd}])/u, /(?<![\p{Script=Katakana}ー])コーチ(?![\p{Script=Katakana}ー])/u] }, // v0.8.10: 査定拡張 #276（No.226）と同じ
     // --- Tier 3 ---
     { id: 'jillstuart',   label: 'JILL STUART（ジル スチュアート）', patterns: ['JILL STUART', 'ジル スチュアート', 'ジルスチュアート'] },
-    { id: 'pauljoe',      label: 'PAUL & JOE BEAUTÉ（ポール&ジョー）', patterns: ['PAUL & JOE', 'PAUL&JOE', 'ポール&ジョー', 'ポール＆ジョー', 'ポールアンドジョー'] },
+    { id: 'pauljoe',      label: 'PAUL & JOE BEAUTÉ（ポール&ジョー）', patterns: ['PAUL & JOE', 'PAUL&JOE', 'PAUL＆JOE', 'ポール & ジョー', 'ポール&ジョー', 'ポール＆ジョー', 'ポール ＆ ジョー', 'ポール ジョー', 'ポールアンドジョー'] },
     { id: 'loccitane',    label: "L'OCCITANE（ロクシタン）",       patterns: ["L'OCCITANE", 'LOCCITANE', 'ロクシタン'] },
     { id: 'aesop',        label: 'AESOP（イソップ）',             patterns: ['AESOP', 'イソップ'] },
     { id: 'kiehls',       label: "KIEHL'S（キールズ）",            patterns: ["KIEHL'S", 'KIEHLS', 'キールズ'] },
@@ -116,13 +116,21 @@
     '専科', 'マシェリ', 'フィーノ', 'イハダ', 'IHADA',
     'インテグレート', 'INTEGRATE', 'マジョリカ', 'MAJOLICA', 'プリオール', 'ドゥーエ', 'ツバキ', 'TSUBAKI', 'アネッサ', 'ANESSA',
     'ケイト', 'KATE', 'ヴィセ', 'VISEE', 'セザンヌ', 'CEZANNE', 'キュレル', 'CUREL',
-    'メディア', 'フリープラス', 'FREEPLUS', 'スイサイ', 'SUISAI', 'アリィー', 'ALLIE', 'エビータ', 'EVITA'
+    'メディア', 'フリープラス', 'FREEPLUS', 'スイサイ', 'SUISAI', 'アリィー', 'ALLIE', 'エビータ', 'EVITA',
+    'コフレドール', "COFFRET D'OR", 'COFFRET DOR', 'コフレ ドール',
+    'HAKUHODO', '白鳳堂', 'ハクスリー', 'HUXLEY', 'HAKUBINO'
   ];
+  // 2026-12-23：査定拡張と同じく、英数字だけの語は語の区切りで当てる（REVITAL の中の EVITA、SKATE の中の KATE を拾わない）。
+  const EXCLUDE_MATCHERS = EXCLUDE_DEPACOS.map((pattern) => {
+    const word = pattern.toUpperCase();
+    if (!/^[ -~]+$/.test(word)) return (name) => name.includes(word);
+    const re = new RegExp('(?<![A-Z0-9])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Z0-9])');
+    return (name) => re.test(name);
+  });
   function isExcludedFromDepacos(name) {
     if (!name) return false;
     const u = String(name).toUpperCase();
-    for (const p of EXCLUDE_DEPACOS) { if (u.indexOf(p.toUpperCase()) !== -1) return true; }
-    return false;
+    return EXCLUDE_MATCHERS.some((matches) => matches(u));
   }
 
   // 2026-12-23：資生堂・カネボウの名前は、査定拡張と同じホワイトリストの語があるときだけデパコス。

@@ -68,13 +68,26 @@
     } catch (e) { return false; }
   }
 
+  // デパコス印だけの行（□・■の印なし）
+  function isDepacosOnly(strong) {
+    try {
+      const bar = window.OKURURU.shiwake.rows.getExistingMarkBar(strong);
+      if (!bar) return false;
+      return !!bar.querySelector('.shiwake-depacos-badge') && !bar.querySelector('.shiwake-s1-badge');
+    } catch (e) {
+      console.warn('[shiwake s8] mark bar', e);
+      return false;
+    }
+  }
+
   function dropAll(bar) {
     if (!bar) return;
     ALL_CLASSES.forEach(function (c) { const e = bar.querySelector('.' + c); if (e) e.remove(); });
   }
 
-  function decideKind({ buy, sell, path, gradeId, sameQty, sortedOrDepa }) {
-    if (sortedOrDepa) return null;
+  function decideKind({ buy, sell, path, gradeId, sameQty, sortedOrDepa, depacos }) {
+    // 2026-12-21 クロさん決定（掲示板 #110）：デパコスにも、同じ商品5点以上の卸だけは当てる（査定ハブと同じ）。
+    if (sortedOrDepa) return depacos && buy != null && buy >= BUY_MIN && sameQty >= CATALOG_MIN ? 'oroshi' : null;
     if (buy === 1) return 'wga';
 
     const meetsBuyMin = buy != null && buy >= BUY_MIN;
@@ -109,7 +122,8 @@
       path: categoryPath(row.textContent || ''),
       gradeId: selectors.getRowGradeId(row),
       sameQty: buy != null && buy >= BUY_MIN ? sameProductQty(row, strong) : 0,
-      sortedOrDepa: isSortedOrDepacos(strong)
+      sortedOrDepa: isSortedOrDepacos(strong),
+      depacos: isDepacosOnly(strong)
     });
   }
 

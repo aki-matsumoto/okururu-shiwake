@@ -12,4 +12,5 @@ try {
   execSync('node ' + JSON.stringify(path.resolve(__dirname, '..', 'tests', 'shiwake_depacos_1yen_20261222.test.js')), { stdio: 'inherit' });
   execSync('node ' + JSON.stringify(path.resolve(__dirname, '..', 'tests', 'shiwake_satei_align_20261223.test.js')), { stdio: 'inherit' });
   execSync('node ' + JSON.stringify(path.resolve(__dirname, '..', 'tests', 'shiwake_depacos_oroshi_20261223.test.js')), { stdio: 'inherit' });
+  execSync('node ' + JSON.stringify(path.resolve(__dirname, '..', 'tests', 'shiwake_depacos_perfume_itcode_20261223.test.js')), { stdio: 'inherit' });
 } catch (e) { process.exit(1); }

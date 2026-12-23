@@ -8,7 +8,7 @@
  *   (3) 販売¥4,000以上（全カテゴリ）
  *   (4) 貴金属：買取¥3,000以上
  *   (5) ブランド品 かつ 非コスメ系
- *   (6) 【未振り分けのみ】香水カテゴリ かつ 買取¥50以上 かつ 販売¥3,000以上（デパコスブランドの香水は除く）
+ *   (6) 【未振り分けのみ】香水カテゴリ かつ 買取¥50以上 かつ 販売¥3,000以上（デパコスブランドの香水も同じ条件）
  *   (7) 【未振り分けのみ】非コスメ系（化粧品/香水/サプリ/金券 以外）かつ 買取¥50以上
  */
 (function () {
@@ -95,9 +95,8 @@
   }
 
   // 2026-12-21 クロさん決定②：香水の ITコードは 買取¥50以上 かつ 販売¥3,000以上 の未振り分けだけ（査定ハブ perfume50 と同じ）。
-  //   デパコスブランドの香水は ITコード対象外（ハブはデパコスの印で未振り分けから外れる＝同じ結果にそろえる）。
-  function perfumeItcode({ sell, buy, cat, unsorted, depacosBrand }) {
-    if (depacosBrand) return null;
+  // 2026-12-23 クロさん決定（掲示板 #135）：デパコスブランドの香水も同じ条件で出す（12/21・12/22 の「デパコスの香水は対象外」を上書き）。
+  function perfumeItcode({ sell, buy, cat, unsorted }) {
     if (!(Number.isFinite(buy) && buy >= BUY_MIN_LOW)) return null;
     if (unsorted && PERFUME_RE.test(cat) && Number.isFinite(sell) && sell >= PERFUME_SELL_MIN) {
       return 'perfume50';
@@ -142,14 +141,7 @@
     if (isPrecious && buyV != null && buyV >= BUY_THRESHOLD) return 'precious';
     if (isBrand && !cosmetic) return 'brand';
     const unsorted = isUnsorted(strong);
-    if (perfume) {
-      let depacosBrand = false;
-      try {
-        const data = window.OKURURU.data && window.OKURURU.data.shiwakeBrands;
-        depacosBrand = !!(data && data.detectDepacos((strong.textContent || '').trim()));
-      } catch (e) { depacosBrand = false; }
-      return perfumeItcode({ sell: sellV, buy: buyV, cat, unsorted, depacosBrand });
-    }
+    if (perfume) return perfumeItcode({ sell: sellV, buy: buyV, cat, unsorted });
     // 未振り分け＋買取¥50以上（非コスメ系）
     if (buyV != null && buyV >= BUY_MIN_LOW && cat && unsorted) {
       if (!COSMETIC_FAMILY_RE.test(cat) && !SUPP_GIFT_RE.test(cat)) return 'misc50';
@@ -179,7 +171,7 @@
       sell: '販売¥' + SELL_THRESHOLD.toLocaleString() + '以上（全カテゴリ）',
       precious: '貴金属は買取¥' + BUY_THRESHOLD.toLocaleString() + '以上',
       brand: 'ブランド品',
-      perfume50: '香水カテゴリ 買取¥50以上・販売¥3,000以上（未振り分け・デパコス除く）',
+      perfume50: '香水カテゴリ 買取¥50以上・販売¥3,000以上（未振り分け）',
       misc50: '非コスメ系カテゴリ 買取¥50以上（未振り分け）',
       recore_daily: 'リコア×日用雑貨/美容家電×販売¥1,000以上、または家電・カメラ×買取¥2以上（例外的にITコード可）'
     };

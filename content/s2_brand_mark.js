@@ -67,6 +67,20 @@
     } catch (e) { return false; }
   }
 
+  function isUsedDOneYen(row, name) {
+    try {
+      const s1 = window.OKURURU.features.s1_oroshiRecoreMark;
+      const head = s1 ? s1.classify(name) : (/^[□■]/.test(name) ? 'sorted' : null);
+      if (head) return false;
+      const { detector, selectors } = window.OKURURU.utils;
+      if (selectors.getRowGradeId(row) !== 5) return false;
+      return selectors.parsePriceValue((detector.extractRowPrices(row) || {}).buy) === 1;
+    } catch (e) {
+      console.warn('[shiwake s2] grade/price', e);
+      return false;
+    }
+  }
+
   function ensureBadge(bar, cls, style, text, title) {
     if (bar.querySelector('.' + cls)) return;
     const b = document.createElement('span');
@@ -83,7 +97,9 @@
     const R = window.OKURURU.shiwake.rows;
     // 2026-12-22 クロさん決定（掲示板 #111）：デパコスは買取¥1でもデパコス印を出す（まとめへ）。デパコス以外の¥1は s8 が WGA にする。
     const depa = data.detectDepacos(name);
-    const wantDepa = !!(depa && isCosmeticRow(row)) && !isPerfumePath(categoryPath(row.textContent || ''));
+    // 2026-12-23 クロさん決定（掲示板 #133）：□・■なしの中古D（ID 5）で買取¥1のデパコスは、印を出さず s8 が WGA にする。
+    // グレード・価格が読めないときは今までどおりデパコス。
+    const wantDepa = !!(depa && isCosmeticRow(row)) && !isPerfumePath(categoryPath(row.textContent || '')) && !isUsedDOneYen(row, name);
     const ban = data.detectMercariBan(name);
     // req#6（2026-09-14）：デパコス/ハイデパコス表示時は重複するメルカリ禁止タグを出さない
     const wantBan = !!ban && !wantDepa;

@@ -1,10 +1,10 @@
 {
-  "version": "0.8.12",
-  "title": "Release v0.8.12",
+  "version": "0.8.13",
+  "title": "Release v0.8.13",
   "force_min_version": "0.0.0",
-  "message": "□・■なしの中古Dで買取¥1のデパコス・ハイデパコスは、デパコス印を出さず WGA 印を出す。メルカリ禁止ブランドは、ほかの¥1と同じく禁止の印も出る。中古D以外の¥1、香水、□・■、¥2以上、グレードが読めない行は今までどおり（`content/s2_brand_mark.js`）。",
+  "message": "エレガンス・バーバリー・INOUI をデパコスに足す。SK2 の表記も当てる。 / 「資生堂」「カネボウ」の一般品はデパコスにしない。「レプリカ」だけの名前はマルジェラとみなさない（`data/shiwake_brands.js`）。",
   "min_version": "0.0.0",
-  "released_at": "2026-12-23T03:45:50.879Z",
-  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.12",
-  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.12.zip"
+  "released_at": "2026-12-23T04:09:53.394Z",
+  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.13",
+  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.13.zip"
 }

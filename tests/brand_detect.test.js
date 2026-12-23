@@ -11,7 +11,7 @@ function chk(name, expDepa, expBan) {
   if (!ok) { fail++; console.error('FAIL depa=' + d + ' ban=' + b + ' | ' + name); }
   else console.log('PASS | ' + name);
 }
-if (sb.counts.depacos !== 60) { fail++; console.error('FAIL depacos count ' + sb.counts.depacos); }
+if (sb.counts.depacos !== 63) { fail++; console.error('FAIL depacos count ' + sb.counts.depacos); }
 if (sb.counts.ban !== 6) { fail++; console.error('FAIL ban count ' + sb.counts.ban); }
 chk('SK-II フェイシャルトリートメントエッセンス', true, false);
 chk('資生堂 アルティミューン', true, false);
@@ -48,7 +48,8 @@ for (const [name, id] of [
   else console.log('PASS | ' + name);
 }
 chk('Anker モバイルバッテリー', false, false);
-chk('エレガンス ラ プードル', false, false);
+// 2026-12-23 クロさん決定：エレガンスは査定にそろえてデパコス
+chk('エレガンス ラ プードル', true, false);
 chk('BVLGARI ブルガリ プールオム', true, false);
 chk('マキアージュ ドラマティック', true, false);
 chk('ビハク 美白美容液', false, false);

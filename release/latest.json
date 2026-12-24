@@ -1,10 +1,10 @@
 {
-  "version": "0.8.15",
-  "title": "Release v0.8.15",
+  "version": "0.8.16",
+  "title": "Release v0.8.16",
   "force_min_version": "0.0.0",
-  "message": "デパコスブランドの香水も、ふつうの香水と同じ条件（買取50円以上・販売3,000円以上の未振り分け）で 📌 ITコードの印を出す。□・■の行、同じ商品5個以上（卸）、買取1円は今までどおり出さない。",
+  "message": "HIHAKU の商品が、英字の途中一致（HIHAKU）で資生堂の HAKU と判定され「デパコスまとめ」に出ていたのを直す。「デパコスから外す語」に HIHAKU を足した。HAKU の判定は変えていない（`data/shiwake_brands.js`）。",
   "min_version": "0.0.0",
-  "released_at": "2026-12-23T05:54:01.555Z",
-  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.15",
-  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.15.zip"
+  "released_at": "2026-12-24T03:00:39.516Z",
+  "notes_url": "https://github.com/aki-matsumoto/okururu-shiwake/releases/tag/v0.8.16",
+  "zip_url": "https://github.com/aki-matsumoto/okururu-shiwake/archive/refs/tags/v0.8.16.zip"
 }

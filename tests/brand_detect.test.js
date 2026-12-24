@@ -17,6 +17,7 @@ chk('SK-II フェイシャルトリートメントエッセンス', true, false)
 chk('資生堂 アルティミューン', true, false);
 // v0.8.7: HAKU の部分一致で別ブランド HakuBino がデパコス扱いになっていた
 chk('HakuBino 美容液', false, false);
+chk('HIHAKU 全身美白美容液 ボディローション', false, false);
 // v0.8.9: BENEFIT の部分一致で「マルチベネフィット」がデパコス扱いになっていた（No.222）
 chk('マルチベネフィット 美容液', false, false);
 chk('MULTI-BENEFIT CREAM', false, false);

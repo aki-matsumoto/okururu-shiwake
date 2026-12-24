@@ -118,7 +118,7 @@
     'ケイト', 'KATE', 'ヴィセ', 'VISEE', 'セザンヌ', 'CEZANNE', 'キュレル', 'CUREL',
     'メディア', 'フリープラス', 'FREEPLUS', 'スイサイ', 'SUISAI', 'アリィー', 'ALLIE', 'エビータ', 'EVITA',
     'コフレドール', "COFFRET D'OR", 'COFFRET DOR', 'コフレ ドール',
-    'HAKUHODO', '白鳳堂', 'ハクスリー', 'HUXLEY', 'HAKUBINO'
+    'HAKUHODO', '白鳳堂', 'ハクスリー', 'HUXLEY', 'HAKUBINO', 'HIHAKU'
   ];
   // 2026-12-23：査定拡張と同じく、英数字だけの語は語の区切りで当てる（REVITAL の中の EVITA、SKATE の中の KATE を拾わない）。
   const EXCLUDE_MATCHERS = EXCLUDE_DEPACOS.map((pattern) => {
